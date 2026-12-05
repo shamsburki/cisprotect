@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "CisProtect: Operating Envelope Audit and Multi-Modal Onconephrology Drug Repurposing Using the CellGemma Foundation Model"
+message: "If you use this software, archived predictions, or bit-exact Apple Silicon MLX inference engine, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-05"
+license: Apache-2.0
+repository-code: "https://github.com/shamsburki/cisprotect"
+authors:
+  - family-names: "Rehman"
+    given-names: "Shams Ur"
+    email: "shamsburki@gmail.com"
+    affiliation: "Southend University Hospital, Mid and South Essex NHS Trust"
+    orcid: "https://orcid.org/0000-0002-7948-5391"
+keywords:
+  - cisplatin nephrotoxicity
+  - acute kidney injury
+  - onconephrology
+  - CellGemma
+  - foundation models
+  - vorinostat
+  - Kidney Precision Medicine Project
+  - MLX
+  - pharmacovigilance

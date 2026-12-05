@@ -1,0 +1,27 @@
+# Environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.env
+*.log
+~$*
+
+# Large local model weights (download via scripts/download_cellgemma_bf16.py)
+models/
+
+# Regenerable raw downloads & large prompt JSONLs
+data/raw/
+data/prompts/
+data/processed/kpmp_20donor_pt_profiles.json
+data/processed/organoid_profiles.json
+data/processed/tumor_profiles.json
+
+# Release build artifacts & binary manuscript exports (keep Graphical_Abstract.png tracked for README)
+dist/
+manuscript/submission_package/*.docx
+manuscript/submission_package/*.pdf
+manuscript/submission_package/Figure_*.png
+manuscript/submission_package/_*.html
