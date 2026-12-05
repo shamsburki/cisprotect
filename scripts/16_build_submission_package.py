@@ -647,10 +647,10 @@ def build_kir_manuscript_docx(sections: dict[str, str], out_path: Path) -> None:
     # --- FIGURE LEGENDS ---
     add_h1("Figure Legends", page_break_before=True)
     fig_file_map = {
-        "results/cisprotect_triangulation_figure.png": "Figure_1.png",
-        "results/kpmp_2x2_ablation_figure.png": "Figure_2.png",
-        "results/kpmp_10donor_and_rescue_final_figure.png": "Figure_3.png",
-        "results/orthogonal_genetics_and_synergy_figure.png": "Figure_4.png",
+        "results/cisprotect_triangulation_figure.png": "Figure_1.tiff",
+        "results/kpmp_2x2_ablation_figure.png": "Figure_2.tiff",
+        "results/kpmp_10donor_and_rescue_final_figure.png": "Figure_3.tiff",
+        "results/orthogonal_genetics_and_synergy_figure.png": "Figure_4.tiff",
     }
     for btype, bval in split_blocks(sections["Figure Legends"]):
         if btype == "bullet":
@@ -805,10 +805,10 @@ def img_to_data_uri(path: Path) -> str:
 
 def build_biorxiv_pdf(sections: dict[str, str], pdf_out: Path) -> None:
     fig_map = {
-        "Figure 1": (SUB_DIR / "Figure_1.png", ""),
-        "Figure 2": (SUB_DIR / "Figure_2.png", ""),
-        "Figure 3": (SUB_DIR / "Figure_3.png", ""),
-        "Figure 4": (SUB_DIR / "Figure_4.png", ""),
+        "Figure 1": (RES_DIR / "cisprotect_triangulation_figure.png", ""),
+        "Figure 2": (RES_DIR / "kpmp_2x2_ablation_figure.png", ""),
+        "Figure 3": (RES_DIR / "kpmp_10donor_and_rescue_final_figure.png", ""),
+        "Figure 4": (RES_DIR / "orthogonal_genetics_and_synergy_figure.png", ""),
     }
     # Extract full captions from Figure Legends section
     for btype, bval in split_blocks(sections["Figure Legends"]):
@@ -1194,16 +1194,27 @@ def build_biorxiv_pdf(sections: dict[str, str], pdf_out: Path) -> None:
 
 
 def main() -> None:
-    # 0. Copy 300-DPI standalone figure files into submission_package/
+    # 0. Export 300-DPI RGB LZW TIFF + PDF standalone figures (KI Reports requires NO PNG!)
+    from PIL import Image
+
     fig_sources = {
-        "Figure_1.png": RES_DIR / "cisprotect_triangulation_figure.png",
-        "Figure_2.png": RES_DIR / "kpmp_2x2_ablation_figure.png",
-        "Figure_3.png": RES_DIR / "kpmp_10donor_and_rescue_final_figure.png",
-        "Figure_4.png": RES_DIR / "orthogonal_genetics_and_synergy_figure.png",
+        "Figure_1": RES_DIR / "cisprotect_triangulation_figure.png",
+        "Figure_2": RES_DIR / "kpmp_2x2_ablation_figure.png",
+        "Figure_3": RES_DIR / "kpmp_10donor_and_rescue_final_figure.png",
+        "Figure_4": RES_DIR / "orthogonal_genetics_and_synergy_figure.png",
+        "Graphical_Abstract": SUB_DIR / "Graphical_Abstract.png",
     }
-    for fname, src in fig_sources.items():
-        shutil.copy2(src, SUB_DIR / fname)
-    print("Copied standalone 300-DPI Figure_1.png .. Figure_4.png into submission_package/")
+    for stem, src in fig_sources.items():
+        with Image.open(src) as im:
+            if im.mode in ("RGBA", "LA"):
+                bg = Image.new("RGB", im.size, (255, 255, 255))
+                bg.paste(im, mask=im.split()[-1])
+                rgb = bg
+            else:
+                rgb = im.convert("RGB")
+            rgb.save(SUB_DIR / f"{stem}.tiff", format="TIFF", compression="tiff_lzw", dpi=(300, 300))
+            rgb.save(SUB_DIR / f"{stem}.pdf", format="PDF", resolution=300.0)
+    print("Exported 300-DPI RGB LZW TIFF & PDF figures (Figure_1..4 + Graphical_Abstract) into submission_package/")
 
     ms_md = (MS_DIR / "cisprotect_kir_manuscript.md").read_text(encoding="utf-8")
     sections = parse_manuscript_sections(ms_md)

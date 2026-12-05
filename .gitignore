@@ -23,5 +23,6 @@ data/processed/tumor_profiles.json
 dist/
 manuscript/submission_package/*.docx
 manuscript/submission_package/*.pdf
+manuscript/submission_package/*.tiff
 manuscript/submission_package/Figure_*.png
 manuscript/submission_package/_*.html
